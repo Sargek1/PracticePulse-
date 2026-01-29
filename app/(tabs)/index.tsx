@@ -1,14 +1,24 @@
-import { StyleSheet } from 'react-native';
+import React from "react";
+import { View, Text, StyleSheet } from "react-native";
+import { theme } from "../../src/constants/theme";
+import { AppButton } from "../../src/components/AppButton";
 
-import EditScreenInfo from '@/components/EditScreenInfo';
-import { Text, View } from '@/components/Themed';
-
-export default function TabOneScreen() {
+export default function HomeScreen() {
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Tab One</Text>
-      <View style={styles.separator} lightColor="#eee" darkColor="rgba(255,255,255,0.1)" />
-      <EditScreenInfo path="app/(tabs)/index.tsx" />
+      <Text style={styles.title}>PracticePulse</Text>
+      <Text style={styles.subtitle}>Quickly log practice sessions and stay consistent.</Text>
+
+      <View style={styles.card}>
+        <Text style={styles.cardTitle}>Today</Text>
+        <Text style={styles.cardBody}>No session logged yet.</Text>
+
+        <AppButton
+          title="Start Practice Session"
+          onPress={() => console.log("Start Practice")}
+          style={{ marginTop: theme.spacing.md }}
+        />
+      </View>
     </View>
   );
 }
@@ -16,16 +26,34 @@ export default function TabOneScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: theme.colors.bg,
+    padding: theme.spacing.lg,
+    gap: theme.spacing.lg,
   },
   title: {
-    fontSize: 20,
-    fontWeight: 'bold',
+    color: theme.colors.text,
+    fontSize: theme.type.h1,
+    fontWeight: "800",
   },
-  separator: {
-    marginVertical: 30,
-    height: 1,
-    width: '80%',
+  subtitle: {
+    color: theme.colors.muted,
+    fontSize: theme.type.body,
+  },
+  card: {
+    backgroundColor: theme.colors.card,
+    borderRadius: theme.radius.lg,
+    padding: theme.spacing.lg,
+    borderWidth: 1,
+    borderColor: theme.colors.border,
+    gap: theme.spacing.sm,
+  },
+  cardTitle: {
+    color: theme.colors.text,
+    fontSize: theme.type.h2,
+    fontWeight: "700",
+  },
+  cardBody: {
+    color: theme.colors.muted,
+    fontSize: theme.type.body,
   },
 });
